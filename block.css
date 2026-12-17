@@ -35,7 +35,7 @@
 	align-items: center;
 	display: grid;
 	gap: var(--ngn-v2-sys-spacing-compact);
-	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 
 .related__media {
@@ -65,8 +65,14 @@
 	opacity: var(--ngn-v2-sys-opacity-full);
 }
 
+/* Four lines is the most a headline runs. Real headlines fit; the clamp guards the rare longer one. */
 .related__headline {
+	-webkit-box-orient: vertical;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	line-clamp: 4;
 	margin: 0;
+	overflow: hidden;
 	overflow-wrap: break-word;
 }
 
