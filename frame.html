@@ -6,30 +6,19 @@
 <meta name="robots" content="noindex">
 <title>Related block, one specimen</title>
 <link rel="stylesheet" href="https://use.typekit.net/kab0ulp.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="ngn-design-system.css">
 <link rel="stylesheet" href="block.css">
 <style>
-/* The story around the block. These values are measured off the live monarch
-   story on 2026-12-17, so the block sits in a true-to-life column. */
-html, body { background: #fff; margin: 0; }
-body { align-items: center; color: rgb(75, 75, 75); display: flex; flex-direction: column; font: 400 18px/1.35 Lato, inter, "Helvetica Neue", helvetica, arial, sans-serif; padding: 24px 16px; }
-p.story { margin: 0 0 28px; max-width: 526px; width: 100%; }
-@media (min-width: 600px) { p.story { font-size: 21.66px; } }
+/* The specimen on the page surface, in the story column's 526px width. */
+html, body { background: var(--ngn-v2-sys-color-surface); margin: 0; }
+body { align-items: center; box-sizing: border-box; display: flex; justify-content: center; min-height: 100vh; padding: 0 var(--ngn-v2-sys-spacing-compact); }
+@media (min-width: 600px) { body { padding-inline: var(--ngn-v2-sys-spacing-extra-large); } }
 .related { box-sizing: border-box; max-width: 526px; width: 100%; }
-
-/* Today's block, as measured on the live page. Not the new design. */
-.today { border-block: 0.5px dashed rgb(34, 34, 34); box-sizing: border-box; display: flex; justify-content: center; margin: 0 0 28px; max-width: 700px; width: 100%; }
-.today a { color: rgb(75, 75, 75); text-decoration: none; }
-.today a:hover { text-decoration: underline; }
-.today h3 { font: 400 16px/1.2 Lato, inter, "Helvetica Neue", helvetica, arial, sans-serif; margin: 16px 0; }
-.today b { font-weight: 600; }
 </style>
 </head>
 <body>
-<p class="story">The paragraph before the block. It is here so you can judge the block in the story column, at the story's own text size.</p>
 <div id="slot" style="display:contents"></div>
-<p class="story">The paragraph after the block. The story carries on from here.</p>
 <script>
 const stories = {
 	monarch: {
@@ -37,20 +26,12 @@ const stories = {
 		url: 'https://news.northeastern.edu/2023/08/25/monarch-butterfly-endangered-conservation/',
 		image: 'https://news.northeastern.edu/wp-content/uploads/2023/08/Monarch_butterfly_1400.jpg?w=640',
 	},
-	average: {
-		title: 'Vancouver students use data and AI to make healthcare more efficient',
-		url: 'https://news.northeastern.edu/',
-		image: 'https://news.northeastern.edu/wp-content/uploads/2026/11/Hospital1400.jpg?w=640',
-	},
 };
 const q = new URLSearchParams(location.search);
 const story = stories[q.get('story')] || stories.monarch;
 const label = q.get('label') === 'sm' ? 'is-size-title-sm' : 'is-size-title-md';
 const slot = document.getElementById('slot');
-if (q.get('v') === 'today') {
-	slot.innerHTML = `<aside class="today"><a href="${story.url}"><h3><b>Related: </b><span></span></h3></a></aside>`;
-	slot.querySelector('span').textContent = story.title;
-} else {
+{
 	slot.innerHTML = `<aside class="related" aria-label="Related story">
 	<p class="related__label is-family-sans is-weight-bold ${label} has-letter-spacing-slight">Related</p>
 	<div class="related__row">
