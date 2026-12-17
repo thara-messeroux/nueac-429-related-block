@@ -11,30 +11,26 @@
 <style>
 /* Page chrome, on the same design-system tokens as the block. */
 body { background: var(--ngn-v2-sys-color-surface); color: var(--ngn-v2-sys-color-on-surface); margin: 0 auto; max-width: 1180px; padding: var(--ngn-v2-sys-spacing-extra-large) var(--ngn-v2-sys-spacing-medium); }
-h1 { line-height: 1.1; margin: 0 0 var(--ngn-v2-sys-spacing-small); text-wrap: balance; }
-.intro { color: var(--ngn-v2-sys-color-on-surface-variant); margin: 0 0 var(--ngn-v2-sys-spacing-large); }
+h1 { line-height: 1.1; margin: 0 0 var(--ngn-v2-sys-spacing-large); text-wrap: balance; }
 .views { align-items: start; display: flex; flex-wrap: wrap; gap: var(--ngn-v2-sys-spacing-large); }
 .view { background: var(--ngn-v2-sys-color-surface-container); border-radius: var(--ngn-v2-sys-spacing-compact); box-sizing: border-box; margin: 0; max-width: 100%; padding: var(--ngn-v2-sys-spacing-compact); }
 .view figcaption { color: var(--ngn-v2-sys-color-on-surface-variant); margin: 0 0 var(--ngn-v2-sys-spacing-small) var(--ngn-v2-sys-spacing-micro); }
 .view iframe { background: var(--ngn-v2-sys-color-surface); border: 0; border-radius: var(--ngn-v2-sys-spacing-micro); display: block; max-width: 100%; }
 /* A desktop view cannot be shown honestly on a narrow screen, so it steps aside. */
 @media (max-width: 759px) { .view--desktop { display: none; } }
-.tokens { border-top: 1px solid var(--ngn-v2-sys-color-outline-variant); color: var(--ngn-v2-sys-color-on-surface-variant); margin: var(--ngn-v2-sys-spacing-extra-large) 0 0; max-width: 68ch; padding-top: var(--ngn-v2-sys-spacing-compact); }
 </style>
 </head>
 <body class="is-family-sans">
 <h1 class="is-family-display-condensed is-weight-medium is-size-display-sm">Label in the rule, left, sans serif</h1>
-<p class="intro is-size-body-md">The Previous Coverage block on the monarch butterfly story.</p>
 <div class="views">
 	<figure class="view view--desktop">
 		<figcaption class="is-weight-bold is-size-title-md has-letter-spacing-slight">Desktop</figcaption>
-		<iframe src="frame.html?story=monarch&amp;r=2" title="The block at desktop width" width="680" height="264"></iframe>
+		<iframe src="frame.html?story=monarch&amp;r=3" title="The block at desktop width" width="680" height="264"></iframe>
 	</figure>
 	<figure class="view">
 		<figcaption class="is-weight-bold is-size-title-md has-letter-spacing-slight">Phone</figcaption>
-		<iframe src="frame.html?story=monarch&amp;r=2" title="The block at phone width" width="360" height="264"></iframe>
+		<iframe src="frame.html?story=monarch&amp;r=3" title="The block at phone width" width="360" height="264"></iframe>
 	</figure>
 </div>
-<p class="tokens is-size-body-sm">Built on the NGN design system. The label is title-md in on surface. The rules are outline. The headline is hed-xl on desktop and hed-md on a phone. Spacing, hover and focus read system tokens.</p>
 </body>
 </html>
