@@ -1,0 +1,104 @@
+/*
+ * The approved "Label in the rule, left, sans serif" look for Previous Coverage.
+ * Every value reads a design-system custom property from ngn-design-system.css,
+ * which is the stylesheet the live site ships. Type comes from the system's own
+ * utility classes in the markup (title-sm or title-md, hed-md, hed-xl).
+ * One value has no token yet: the 1px rule thickness.
+ */
+.related {
+	--related-rule: var(--ngn-v2-sys-color-outline);
+
+	border-bottom: 1px solid var(--related-rule);
+	clear: both;
+	color: var(--ngn-v2-sys-color-on-surface);
+	margin-block: var(--ngn-v2-sys-spacing-large);
+	padding-bottom: var(--ngn-v2-sys-spacing-medium);
+	position: relative;
+}
+
+/* The label sits in the top rule, flush left, and the rule runs on to the right. */
+.related__label {
+	align-items: center;
+	color: var(--ngn-v2-sys-color-on-surface);
+	display: flex;
+	gap: var(--ngn-v2-sys-spacing-small);
+	margin: 0 0 var(--ngn-v2-sys-spacing-compact);
+}
+
+.related__label::after {
+	border-top: 1px solid var(--related-rule);
+	content: "";
+	flex: 1;
+}
+
+.related__row {
+	align-items: center;
+	display: grid;
+	gap: var(--ngn-v2-sys-spacing-compact);
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.related__media {
+	aspect-ratio: 3 / 2;
+	background: var(--ngn-v2-sys-color-surface-container);
+	position: relative;
+}
+
+.related__media img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+/* Hover dims the photo with the system's hover state layer. */
+.related__media::after {
+	background: var(--ngn-v2-sys-state-surface-hover);
+	content: "";
+	inset: 0;
+	opacity: var(--ngn-v2-sys-opacity-none);
+	position: absolute;
+	transition: opacity var(--ngn-v2-sys-motion-duration-short) var(--ngn-v2-sys-motion-easing-standard);
+}
+
+.related:hover .related__media::after {
+	opacity: var(--ngn-v2-sys-opacity-full);
+}
+
+.related__headline {
+	margin: 0;
+	overflow-wrap: break-word;
+}
+
+.related__headline a:is(:link, :visited) {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* One link: the headline is the link and the whole block is its hit area. */
+.related__headline a::after {
+	content: "";
+	inset: 0;
+	position: absolute;
+	z-index: 1;
+}
+
+.related:hover .related__headline a {
+	text-decoration: underline;
+}
+
+.related__headline a:focus-visible {
+	outline: none;
+}
+
+.related:has(.related__headline a:focus-visible) {
+	outline: var(--ngn-v2-sys-state-focus-indicator-active-thickness) solid var(--ngn-v2-sys-color-primary);
+	outline-offset: var(--ngn-v2-sys-state-focus-indicator-outer-offset);
+}
+
+@media (min-width: 600px) {
+	.related__row {
+		gap: var(--ngn-v2-sys-spacing-medium);
+		grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+	}
+}

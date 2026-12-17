@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NUEAC-429 Related block: label in the rule, on our tokens</title>
+<style>
+body { background: #fff; color: #222; font: 17px/1.5 Lato, "Helvetica Neue", Arial, sans-serif; margin: 0 auto; max-width: 1100px; padding: 32px 20px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+h2 { border-top: 1px solid #757680; font-size: 22px; margin: 56px 0 8px; padding-top: 24px; }
+h3 { font-size: 15px; margin: 28px 0 8px; }
+p, li { max-width: 70ch; }
+.pair { align-items: start; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+figure { border: 1px solid #c5c6d1; margin: 0; }
+figure img { display: block; height: auto; max-width: 100%; margin: 0 auto; }
+figcaption { border-top: 1px solid #c5c6d1; font-size: 14px; padding: 8px 12px; }
+table { border-collapse: collapse; font-size: 15px; margin: 12px 0; width: 100%; }
+th, td { border-bottom: 1px solid #c5c6d1; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }
+code { font-size: 13px; }
+a { color: #bf0229; }
+</style>
+</head>
+<body>
+<h1>Related block: label in the rule, on our tokens</h1>
+<p>NUEAC-429. Today's Previous Coverage block against the approved design, "Label in the rule, left, sans serif", from <a href="https://zchristensen-nu.github.io/ngn-previous-coverage-prototype/#r4l-nb-sans">Zach's prototype</a>. Captured 17 December 2026.</p>
+<p><strong>What is real here.</strong> The new design loads the stylesheet the live site ships and reads its tokens and type classes. Nothing is copied by hand. Today's block is drawn from values measured on the live monarch story.</p>
+
+<h2>1. The hard story</h2>
+<p>The <a href="https://news.northeastern.edu/2026/09/24/monarch-butterfly-migration-population-decline/">monarch butterfly story</a>. Its related headline is 93 characters, which is the long case.</p>
+<h3>1440px</h3><div class="pair"><figure><img src="img/monarch-today-1440.png" alt="Today at 1440" loading="lazy"><figcaption>Today at 1440 · <a href="frame.html?story=monarch&v=today">open live</a></figcaption></figure><figure><img src="img/monarch-new-1440.png" alt="New design at 1440" loading="lazy"><figcaption>New design at 1440 · <a href="frame.html?story=monarch&v=new">open live</a></figcaption></figure></div><h3>768px</h3><div class="pair"><figure><img src="img/monarch-today-768.png" alt="Today at 768" loading="lazy"><figcaption>Today at 768 · <a href="frame.html?story=monarch&v=today">open live</a></figcaption></figure><figure><img src="img/monarch-new-768.png" alt="New design at 768" loading="lazy"><figcaption>New design at 768 · <a href="frame.html?story=monarch&v=new">open live</a></figcaption></figure></div><h3>360px</h3><div class="pair"><figure><img src="img/monarch-today-360.png" alt="Today at 360" loading="lazy"><figcaption>Today at 360 · <a href="frame.html?story=monarch&v=today">open live</a></figcaption></figure><figure><img src="img/monarch-new-360.png" alt="New design at 360" loading="lazy"><figcaption>New design at 360 · <a href="frame.html?story=monarch&v=new">open live</a></figcaption></figure></div>
+
+<h2>2. An average story</h2>
+<p>The 68 character headline the prototype uses.</p>
+<h3>1440px</h3><div class="pair"><figure><img src="img/average-today-1440.png" alt="Today at 1440" loading="lazy"><figcaption>Today at 1440 · <a href="frame.html?story=average&v=today">open live</a></figcaption></figure><figure><img src="img/average-new-1440.png" alt="New design at 1440" loading="lazy"><figcaption>New design at 1440 · <a href="frame.html?story=average&v=new">open live</a></figcaption></figure></div><h3>768px</h3><div class="pair"><figure><img src="img/average-today-768.png" alt="Today at 768" loading="lazy"><figcaption>Today at 768 · <a href="frame.html?story=average&v=today">open live</a></figcaption></figure><figure><img src="img/average-new-768.png" alt="New design at 768" loading="lazy"><figcaption>New design at 768 · <a href="frame.html?story=average&v=new">open live</a></figcaption></figure></div><h3>360px</h3><div class="pair"><figure><img src="img/average-today-360.png" alt="Today at 360" loading="lazy"><figcaption>Today at 360 · <a href="frame.html?story=average&v=today">open live</a></figcaption></figure><figure><img src="img/average-new-360.png" alt="New design at 360" loading="lazy"><figcaption>New design at 360 · <a href="frame.html?story=average&v=new">open live</a></figcaption></figure></div>
+
+<h2>3. The label: title-sm or title-md</h2>
+<p><strong>Recommendation: title-md.</strong> At 12px, title-sm looks small beside a 30px headline. Title-md holds its place in the rule at both widths.</p>
+<h3>1440px</h3>
+<div class="pair"><figure><img src="img/monarch-new-1440-title-sm.png" alt="title-sm, sans bold 12" loading="lazy"><figcaption>title-sm, sans bold 12 · <a href="frame.html?story=monarch&v=new&label=sm">open live</a></figcaption></figure><figure><img src="img/monarch-new-1440.png" alt="title-md, sans bold 15" loading="lazy"><figcaption>title-md, sans bold 15 · <a href="frame.html?story=monarch&v=new&label=md">open live</a></figcaption></figure></div>
+<h3>360px</h3>
+<div class="pair"><figure><img src="img/monarch-new-360-title-sm.png" alt="title-sm, sans bold 12" loading="lazy"><figcaption>title-sm, sans bold 12 · <a href="frame.html?story=monarch&v=new&label=sm">open live</a></figcaption></figure><figure><img src="img/monarch-new-360.png" alt="title-md, sans bold 15" loading="lazy"><figcaption>title-md, sans bold 15 · <a href="frame.html?story=monarch&v=new&label=md">open live</a></figcaption></figure></div>
+
+<h2>4. What changed from the prototype</h2>
+<table>
+<tr><th>Part</th><th>Prototype</th><th>Here</th><th>Why</th></tr>
+<tr><td>"Related" colour</td><td>on surface variant</td><td><code>--ngn-v2-sys-color-on-surface</code></td><td>Xris's rule</td></tr>
+<tr><td>"Related" type</td><td>Lato 400, 16px, custom</td><td>title-md (or title-sm), sans bold</td><td>Xris's rule</td></tr>
+<tr><td>Rules</td><td>outline variant</td><td><code>--ngn-v2-sys-color-outline</code></td><td>Xris's rule: it is not dividing items in a list</td></tr>
+<tr><td>Headline</td><td>condensed display 500, 28px desktop and 21px phone, line height 1.15</td><td>hed-xl from 600px, hed-md below</td><td>No type style sits at 28px. hed-xl is the nearest</td></tr>
+<tr><td>Hover on the photo</td><td>brightness filter, 0.92</td><td>the surface hover state layer</td><td>It is the system's hover treatment</td></tr>
+<tr><td>Focus ring</td><td>2px assumed</td><td>focus indicator tokens, primary colour</td><td>Tokens only</td></tr>
+<tr><td>Spacing</td><td>spacing tokens</td><td>the same spacing tokens</td><td>No change</td></tr>
+</table>
+
+<h2>5. Measured</h2>
+<table>
+<tr><th>Story</th><th>Width</th><th>Today</th><th>New design</th><th>Headline lines, new</th><th>Photo height</th><th>Headline height</th></tr>
+<tr><td>Monarch</td><td>1440</td><td>700 × 72</td><td>526 × 183</td><td>3</td><td>126</td><td>99</td></tr>
+<tr><td>Monarch</td><td>768</td><td>700 × 72</td><td>526 × 183</td><td>3</td><td>126</td><td>99</td></tr>
+<tr><td>Monarch</td><td>360</td><td>328 × 92</td><td>328 × 177</td><td>5</td><td>83</td><td>122</td></tr>
+<tr><td>Average</td><td>1440</td><td>700 × 53</td><td>526 × 183</td><td>2</td><td>126</td><td>67</td></tr>
+<tr><td>Average</td><td>768</td><td>700 × 53</td><td>526 × 183</td><td>2</td><td>126</td><td>67</td></tr>
+<tr><td>Average</td><td>360</td><td>328 × 72</td><td>328 × 140</td><td>3</td><td>83</td><td>74</td></tr>
+</table>
+<p>No sideways scroll at any width.</p>
+
+<h2>6. Four things to decide</h2>
+<ol>
+<li><strong>The long headline on a phone.</strong> At 360 the monarch headline runs five lines and stands 39px taller than the photo. The photo centres on it. Is that acceptable, or should the photo sit at the top?</li>
+<li><strong>Bold or regular label.</strong> The prototype says the label is never bold. Title-sm and title-md are both sans bold. This page follows the type styles.</li>
+<li><strong>Rule thickness.</strong> The 1px line is the one value with no token on the page. It gets settled in the Block PR.</li>
+<li><strong>Width.</strong> The new block fills the 526px story column, as the prototype does. Today's block is 700px wide.</li>
+</ol>
+</body>
+</html>
