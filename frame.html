@@ -36,7 +36,7 @@ const slot = document.getElementById('slot');
 	<p class="related__label is-family-sans is-weight-bold ${label} has-letter-spacing-slight">Related</p>
 	<div class="related__row">
 		<div class="related__media"><img src="${story.image}" alt="" width="640" height="427"></div>
-		<h3 class="related__headline is-family-display-condensed is-weight-medium is-size-hed-md medium:is-size-hed-xl has-text-balance"><a href="${story.url}"></a></h3>
+		<h3 class="related__headline is-family-display-condensed is-weight-medium is-size-hed-md medium:is-size-hed-xl has-letter-spacing-moderate medium:has-letter-spacing-minimal has-text-balance"><a href="${story.url}"></a></h3>
 	</div>
 </aside>`;
 	slot.querySelector('a').textContent = story.title;
