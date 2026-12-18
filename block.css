@@ -40,11 +40,11 @@
 }
 
 .related__media {
-	background: var(--ngn-v2-sys-color-surface-container);
+	container-type: inline-size;
 	position: relative;
 }
 
-/* Holds the photo at 3:2 or taller; aspect-ratio would widen it instead when the row stretches. */
+/* Holds the photo at 3:2 or taller, up to a square; aspect-ratio would widen it instead when the row stretches. */
 .related__media::before {
 	content: "";
 	display: block;
@@ -52,9 +52,12 @@
 }
 
 .related__media img {
+	background: var(--ngn-v2-sys-color-surface-container);
 	display: block;
 	height: 100%;
 	inset: 0;
+	margin: auto;
+	max-height: 100cqi; /* never taller than it is wide */
 	object-fit: cover;
 	position: absolute;
 	width: 100%;
@@ -65,6 +68,8 @@
 	background: var(--ngn-v2-sys-state-surface-hover);
 	content: "";
 	inset: 0;
+	margin: auto;
+	max-height: 100cqi;
 	opacity: var(--ngn-v2-sys-opacity-none);
 	position: absolute;
 	transition: opacity var(--ngn-v2-sys-motion-duration-short) var(--ngn-v2-sys-motion-easing-standard);
