@@ -74,15 +74,10 @@
 	opacity: var(--ngn-v2-sys-opacity-full);
 }
 
-/* Four lines is the most a headline runs. Real headlines fit; the clamp guards the rare longer one. */
+/* A headline is never cut. It wraps, and the photo grows to match it. */
 .related__headline {
-	-webkit-box-orient: vertical;
-	display: -webkit-box;
-	-webkit-line-clamp: 4;
-	line-clamp: 4;
 	align-self: center;
 	margin: 0;
-	overflow: hidden;
 	overflow-wrap: break-word;
 }
 
